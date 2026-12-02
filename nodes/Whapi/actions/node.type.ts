@@ -23,6 +23,18 @@ type NodeMap = {
 		| 'getLidById'
 		| 'getPhoneByLid';
 	customApi: 'request';
+	community:
+		| 'list'
+		| 'create'
+		| 'linkGroup'
+		| 'unlinkGroup'
+		| 'joinGroup'
+		| 'createGroup'
+		| 'addParticipants'
+		| 'removeParticipants'
+		| 'promoteParticipants'
+		| 'demoteParticipants'
+		| 'sendEvent';
 };
 
 export type WhapiType = AllEntities<NodeMap>;

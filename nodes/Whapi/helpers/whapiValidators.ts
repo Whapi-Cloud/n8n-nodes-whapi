@@ -21,12 +21,16 @@ export const WHAPI_CONTACT_LID_PATTERN = '^[\\d]{7,15}@lid$';
 /** Phone number for check-contacts style requests. */
 export const WHAPI_CHECK_PHONE_PATTERN = '^\\d{7,15}$';
 
+/** Community or group Chat ID (`…@g.us`) for community endpoints. */
+export const WHAPI_COMMUNITY_GROUP_ID_PATTERN = '^[\\d-]{10,31}@g\\.us$';
+
 const WHAPI_CHAT_ID_REGEX = new RegExp(WHAPI_CHAT_ID_PATTERN);
 const WHAPI_RECIPIENT_REGEX = new RegExp(WHAPI_RECIPIENT_PATTERN);
 const WHAPI_MESSAGE_ID_REGEX = new RegExp(WHAPI_MESSAGE_ID_PATTERN);
 const WHAPI_CONTACT_ID_REGEX = new RegExp(WHAPI_CONTACT_ID_PATTERN);
 const WHAPI_CONTACT_LID_REGEX = new RegExp(WHAPI_CONTACT_LID_PATTERN);
 const WHAPI_CHECK_PHONE_REGEX = new RegExp(WHAPI_CHECK_PHONE_PATTERN);
+const WHAPI_COMMUNITY_GROUP_ID_REGEX = new RegExp(WHAPI_COMMUNITY_GROUP_ID_PATTERN);
 
 const BARE_PHONE_LIKE_REGEX = /^\+?[\d-]{7,31}$/;
 const HAS_AT_SUFFIX_REGEX = /@/;
@@ -228,6 +232,24 @@ export function assertWhapiCheckPhone(
 	fail(
 		node,
 		`${displayName} must be a phone number with 7–15 digits (no "+" or separators).`,
+		itemIndex,
+	);
+}
+
+export function assertWhapiCommunityGroupId(
+	communityOrGroupId: string,
+	node: INode,
+	itemIndex?: number,
+	displayName = 'Community ID',
+): string {
+	const trimmed = communityOrGroupId.trim();
+	if (WHAPI_COMMUNITY_GROUP_ID_REGEX.test(trimmed)) {
+		return trimmed;
+	}
+
+	fail(
+		node,
+		`${displayName} must be a WhatsApp community or group ID ending with @g.us (e.g. 120363123456789012@g.us). Use Get Communities to list IDs.`,
 		itemIndex,
 	);
 }

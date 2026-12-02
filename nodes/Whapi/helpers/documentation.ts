@@ -25,6 +25,18 @@ export const WHAPI_DOC_URLS = {
 	markMessageAsRead: 'https://whapi.readme.io/reference/markmessageasread',
 	deleteMessage: 'https://whapi.readme.io/reference/deletemessage',
 	reactToMessage: 'https://whapi.readme.io/reference/reacttomessage',
+	getCommunities: 'https://whapi.readme.io/reference/getcommunities',
+	createCommunity: 'https://whapi.readme.io/reference/createcommunity',
+	linkGroupToCommunity: 'https://whapi.readme.io/reference/linkgrouptocommunity',
+	unlinkGroupFromCommunity: 'https://whapi.readme.io/reference/unlinkgroupfromcommunity',
+	joinInCommunityGroup: 'https://whapi.readme.io/reference/joinincommunitygroup',
+	createGroupInCommunity: 'https://whapi.readme.io/reference/creategroupincommunity',
+	addCommunityParticipant: 'https://whapi.readme.io/reference/addcommunityparticipant',
+	removeCommunityParticipant: 'https://whapi.readme.io/reference/removecommunityparticipant',
+	promoteCommunityParticipant: 'https://whapi.readme.io/reference/promotecommunityparticipant',
+	demoteCommunityParticipant: 'https://whapi.readme.io/reference/demotecommunityparticipant',
+	sendEvent: 'https://whapi.readme.io/reference/sendevent',
+	createEvent: 'https://whapi.readme.io/reference/createevent',
 	messageResync:
 		'https://support.whapi.cloud/help-desk/receiving/http-api/restoring-missing-messages-using-resync',
 	webhooksOverview:

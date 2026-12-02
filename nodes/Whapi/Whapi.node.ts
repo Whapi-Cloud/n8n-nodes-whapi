@@ -10,6 +10,7 @@ import { router } from './actions/router';
 import * as message from './actions/message/Message.resource';
 import * as contact from './actions/contact/Contact.resource';
 import * as customApi from './actions/custom/Custom.resource';
+import * as community from './actions/community/Community.resource';
 
 export class Whapi implements INodeType {
 	description: INodeTypeDescription = {
@@ -65,6 +66,10 @@ export class Whapi implements INodeType {
 						value: 'contact',
 					},
 					{
+						name: 'Community',
+						value: 'community',
+					},
+					{
 						name: 'Custom API Call',
 						value: 'customApi',
 					},
@@ -73,6 +78,7 @@ export class Whapi implements INodeType {
 			},
 			...message.description,
 			...contact.description,
+			...community.description,
 			...customApi.description,
 		],
 	};
