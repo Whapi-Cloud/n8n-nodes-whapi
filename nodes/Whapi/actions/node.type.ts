@@ -1,7 +1,18 @@
 import type { AllEntities } from 'n8n-workflow';
 
 type NodeMap = {
-	message: 'get' | 'send';
+	message:
+		| 'get'
+		| 'listByChat'
+		| 'send'
+		| 'sendLinkPreview'
+		| 'sendPoll'
+		| 'sendInteractive'
+		| 'sendCarousel'
+		| 'forward'
+		| 'markRead'
+		| 'delete'
+		| 'react';
 	contact:
 		| 'check'
 		| 'list'

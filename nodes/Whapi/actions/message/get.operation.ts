@@ -5,6 +5,7 @@ import type {
 	IExecuteFunctions,
 } from 'n8n-workflow';
 import { WHAPI_DOC_URLS } from '../../helpers/documentation';
+import { assertWhapiMessageId } from '../../helpers/whapiValidators';
 import {
 	updateDisplayOptions,
 	parseError,
@@ -41,7 +42,12 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
 
 	for (let i = 0; i < items.length; i++) {
 		try {
-			const id = this.getNodeParameter('messageID', i) as string;
+			const id = assertWhapiMessageId(
+				this.getNodeParameter('messageID', i) as string,
+				this.getNode(),
+				i,
+				'Message ID',
+			);
 			const endpoint = `messages/${id}`;
 
 			const responseData = await apiRequest.call(

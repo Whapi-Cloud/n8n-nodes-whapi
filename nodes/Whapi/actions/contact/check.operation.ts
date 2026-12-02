@@ -4,6 +4,7 @@ import type {
 	INodeProperties,
 	IExecuteFunctions,
 } from 'n8n-workflow';
+import { assertWhapiCheckPhone } from '../../helpers/whapiValidators';
 import {
 	parseError,
 	prepareErrorData,
@@ -38,7 +39,11 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
 
 	for (let i = 0; i < items.length; i++) {
 		try {
-			const contact = this.getNodeParameter('contact', i);
+			const contact = assertWhapiCheckPhone(
+				this.getNodeParameter('contact', i) as string,
+				this.getNode(),
+				i,
+			);
 
 			const responseData = await apiRequest.call(
 				this,

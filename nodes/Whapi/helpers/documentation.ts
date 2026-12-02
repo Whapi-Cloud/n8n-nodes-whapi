@@ -15,6 +15,16 @@ export const WHAPI_DOC_URLS = {
 	getPhoneByLid: 'https://whapi.readme.io/reference/getphonebylid',
 	getMessage:
 		'https://support.whapi.cloud/help-desk/receiving/http-api/retrieve-a-specific-users-chat-history',
+	getMessagesByChatId: 'https://whapi.readme.io/reference/getmessagesbychatid',
+	sendMessageVoice: 'https://whapi.readme.io/reference/sendmessagevoice',
+	sendMessageLinkPreview: 'https://whapi.readme.io/reference/sendmessagelinkpreview',
+	sendMessagePoll: 'https://whapi.readme.io/reference/sendmessagepoll',
+	sendMessageInteractive: 'https://whapi.readme.io/reference/sendmessageinteractive',
+	sendMessageCarousel: 'https://whapi.readme.io/reference/sendmessagecarousel',
+	forwardMessage: 'https://whapi.readme.io/reference/forwardmessage',
+	markMessageAsRead: 'https://whapi.readme.io/reference/markmessageasread',
+	deleteMessage: 'https://whapi.readme.io/reference/deletemessage',
+	reactToMessage: 'https://whapi.readme.io/reference/reacttomessage',
 	messageResync:
 		'https://support.whapi.cloud/help-desk/receiving/http-api/restoring-missing-messages-using-resync',
 	webhooksOverview:

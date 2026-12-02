@@ -1,4 +1,5 @@
 import type { IDataObject, INodeProperties, IExecuteFunctions } from 'n8n-workflow';
+import { assertWhapiContactLid } from '../../helpers/whapiValidators';
 import { updateDisplayOptions } from '../../helpers/utils';
 import { apiRequest } from '../../transport';
 import { executeWhapiItems } from './contactExecute';
@@ -25,7 +26,11 @@ export const description = updateDisplayOptions(displayOptions, properties);
 
 export async function execute(this: IExecuteFunctions) {
 	return executeWhapiItems.call(this, async (i) => {
-		const contactLid = this.getNodeParameter('contactLid', i) as string;
+		const contactLid = assertWhapiContactLid(
+			this.getNodeParameter('contactLid', i) as string,
+			this.getNode(),
+			i,
+		);
 
 		return (await apiRequest.call(
 			this,

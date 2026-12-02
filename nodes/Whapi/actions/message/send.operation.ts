@@ -4,6 +4,7 @@ import type {
 	INodeProperties,
 	IExecuteFunctions,
 } from 'n8n-workflow';
+import { assertWhapiRecipient } from '../../helpers/whapiValidators';
 import {
 	getMethodEndpoint,
 	parseError,
@@ -51,6 +52,10 @@ const properties: INodeProperties[] = [
 				name: 'Video',
 				value: 'video',
 			},
+			{
+				name: 'Voice',
+				value: 'voice',
+			},
 		],
 		default: 'text',
 		required: true,
@@ -63,7 +68,7 @@ const properties: INodeProperties[] = [
 		required: true,
 		displayOptions: {
 			hide: {
-				messageType: ['video', 'document', 'image', 'audio'],
+				messageType: ['video', 'document', 'image', 'audio', 'voice'],
 			},
 		},
 		default: '',
@@ -91,6 +96,44 @@ const properties: INodeProperties[] = [
 		default: {},
 		options: [
 			{
+				displayName: 'Caption',
+				name: 'caption',
+				type: 'string',
+				default: '',
+				description: 'Caption for media file',
+				displayOptions: {
+					hide: {
+						'/messageType': ['text', 'audio', 'voice'],
+					},
+				},
+			},
+			{
+				displayName: 'Duration (Seconds)',
+				name: 'seconds',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Audio duration in seconds (voice messages only)',
+				displayOptions: {
+					show: {
+						'/messageType': ['voice'],
+					},
+				},
+			},
+			{
+				displayName: 'Recording Time',
+				name: 'recording_time',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Seconds to simulate recording (voice messages only)',
+				displayOptions: {
+					show: {
+						'/messageType': ['voice'],
+					},
+				},
+			},
+			{
 				displayName: 'Typing Time',
 				name: 'typing_time',
 				type: 'number',
@@ -102,14 +145,14 @@ const properties: INodeProperties[] = [
 				description: 'Time in seconds to simulate typing',
 			},
 			{
-				displayName: 'Caption',
-				name: 'caption',
+				displayName: 'Waveform',
+				name: 'waveform',
 				type: 'string',
 				default: '',
-				description: 'Caption for media file',
+				description: 'Optional voice message waveform data',
 				displayOptions: {
-					hide: {
-						'/messageType': ['text', 'audio'],
+					show: {
+						'/messageType': ['voice'],
 					},
 				},
 			},
@@ -137,7 +180,7 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
 			const additionalFields = this.getNodeParameter('additionalFields', i, {}) as IDataObject;
 
 			const processed: IDataObject = {
-				to: this.getNodeParameter('to', i),
+				to: assertWhapiRecipient(this.getNodeParameter('to', i) as string, this.getNode(), i),
 			};
 
 			const body = this.getNodeParameter('body', i, '') as string;
@@ -155,6 +198,15 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
 			}
 			if (additionalFields.caption) {
 				processed.caption = additionalFields.caption;
+			}
+			if (additionalFields.recording_time !== undefined && additionalFields.recording_time !== '') {
+				processed.recording_time = additionalFields.recording_time;
+			}
+			if (additionalFields.seconds !== undefined && additionalFields.seconds !== '') {
+				processed.seconds = additionalFields.seconds;
+			}
+			if (additionalFields.waveform) {
+				processed.waveform = additionalFields.waveform;
 			}
 
 			const responseData = await apiRequest.call(

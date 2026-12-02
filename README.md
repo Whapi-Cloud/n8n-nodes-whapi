@@ -66,8 +66,17 @@ In the n8n node panel, each **Resource / Operation** includes links in the opera
 
 | Resource | Operation | Description |
 |----------|-----------|-------------|
-| Message | Send | Send text, image, video, audio, document, or contact to a phone number or chat ID |
-| Message | Get | Retrieve a message by ID |
+| Message | Send Message | Text, image, video, audio, voice, document, or contact |
+| Message | Get Message | Retrieve a message by ID |
+| Message | Get Messages by Chat ID | `GET /messages/list/{ChatID}` |
+| Message | Send Link Preview Message | `POST /messages/link_preview` |
+| Message | Send Poll Message | `POST /messages/poll` |
+| Message | Send Interactive Message | `POST /messages/interactive` (JSON body) |
+| Message | Send Carousel Message | `POST /messages/carousel` (JSON body) |
+| Message | Forward Message | `POST /messages/{MessageID}` |
+| Message | Mark Message as Read | `PUT /messages/{MessageID}` |
+| Message | Delete Message | `DELETE /messages/{MessageID}` |
+| Message | React to Message | `PUT /messages/{MessageID}/reaction` |
 | Contact | Get Contacts | List address book contacts (`GET /contacts`) |
 | Contact | Get Contact | Get one contact by ID (`GET /contacts/{ContactID}`) |
 | Contact | Add Contact | Add or update a contact (`PUT /contacts`) |
@@ -92,18 +101,25 @@ In the n8n node panel, each **Resource / Operation** includes links in the opera
 | Parameter | Description |
 |-----------|-------------|
 | **Recipient** | Phone number (e.g. `447911123456`) or group/channel **Chat ID**. Chat IDs from a webhook payload can be reused in expressions (e.g. `{{ $json.chat_id }}` — field names depend on the Whapi webhook body). |
-| **Message Type** | `text`, `image`, `video`, `audio`, `document`, `contact` |
+| **Message Type** | `text`, `image`, `video`, `audio`, `voice`, `document`, `contact` |
 | **Body** | Text for `text` and `contact` types (required when visible) |
 | **Media String** | URL, media ID, or base64 for media types (required when visible) |
-| **Additional Fields** | Optional **Typing Time** (0–60 seconds) and **Caption** for media |
+| **Additional Fields** | Optional **Typing Time**, **Caption** (media), **Recording Time** / **Duration** / **Waveform** (voice) |
 
 Use expressions from earlier nodes for **Recipient**, **Body**, and media fields. The API response is returned as the output item.
 
-#### Message → Get
+#### Other Message operations
 
-| Parameter | Description |
-|-----------|-------------|
-| **Message ID** | ID of the message to fetch |
+| Operation | Main parameters |
+|-----------|-----------------|
+| **Get Message** | **Message ID** |
+| **Get Messages by Chat ID** | **Chat ID**; optional filters (count, offset, time range, `from_me`, sort, …) |
+| **Send Link Preview** | **Recipient**, **Body**, **Title**; optional canonical URL, description, preview image |
+| **Send Poll** | **Recipient**, **Title**, **Options** (2–12); optional single/multiple choice |
+| **Send Interactive** / **Send Carousel** | **Recipient** + **Message JSON** (full Whapi payload; see API reference) |
+| **Forward** | **Message ID**, **Recipient**; optional **Force** |
+| **Mark as Read** / **Delete** | **Message ID** |
+| **React** | **Message ID**, **Reaction** (empty removes reaction) |
 
 #### Contact operations
 
