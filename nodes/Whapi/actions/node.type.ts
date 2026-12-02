@@ -35,6 +35,7 @@ type NodeMap = {
 		| 'promoteParticipants'
 		| 'demoteParticipants'
 		| 'sendEvent';
+	chat: 'list' | 'delete' | 'archive' | 'updateSettings';
 };
 
 export type WhapiType = AllEntities<NodeMap>;

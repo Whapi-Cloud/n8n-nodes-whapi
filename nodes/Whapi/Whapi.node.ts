@@ -11,6 +11,7 @@ import * as message from './actions/message/Message.resource';
 import * as contact from './actions/contact/Contact.resource';
 import * as customApi from './actions/custom/Custom.resource';
 import * as community from './actions/community/Community.resource';
+import * as chat from './actions/chat/Chat.resource';
 
 export class Whapi implements INodeType {
 	description: INodeTypeDescription = {
@@ -58,28 +59,33 @@ export class Whapi implements INodeType {
 				noDataExpression: true,
 				options: [
 					{
-						name: 'Message',
-						value: 'message',
-					},
-					{
-						name: 'Contact',
-						value: 'contact',
+						name: 'Chat',
+						value: 'chat',
 					},
 					{
 						name: 'Community',
 						value: 'community',
 					},
 					{
+						name: 'Contact',
+						value: 'contact',
+					},
+					{
 						name: 'Custom API Call',
 						value: 'customApi',
+					},
+					{
+						name: 'Message',
+						value: 'message',
 					},
 				],
 				default: 'message',
 			},
-			...message.description,
-			...contact.description,
+			...chat.description,
 			...community.description,
+			...contact.description,
 			...customApi.description,
+			...message.description,
 		],
 	};
 

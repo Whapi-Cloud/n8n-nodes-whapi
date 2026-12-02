@@ -37,6 +37,10 @@ export const WHAPI_DOC_URLS = {
 	demoteCommunityParticipant: 'https://whapi.readme.io/reference/demotecommunityparticipant',
 	sendEvent: 'https://whapi.readme.io/reference/sendevent',
 	createEvent: 'https://whapi.readme.io/reference/createevent',
+	getChats: 'https://whapi.readme.io/reference/getchats',
+	deleteChat: 'https://whapi.readme.io/reference/deletechat',
+	archiveChat: 'https://whapi.readme.io/reference/archivechat',
+	patchChat: 'https://whapi.readme.io/reference/patchchat',
 	messageResync:
 		'https://support.whapi.cloud/help-desk/receiving/http-api/restoring-missing-messages-using-resync',
 	webhooksOverview:

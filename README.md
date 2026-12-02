@@ -86,6 +86,10 @@ In the n8n node panel, each **Resource / Operation** includes links in the opera
 | Contact | Get Phone Number by LID | Resolve ID from LID (`GET /contacts/ids/{ContactLID}`) |
 | Contact | Check | Check whether a phone number is registered on WhatsApp |
 | Community | (various) | Communities API: list/create, link/unlink/join groups, participants, admins, send event (`POST /messages/event`) |
+| Chat | Get Chats | `GET /chats` |
+| Chat | Delete Chat | `DELETE /chats/{ChatID}` |
+| Chat | Archive/Unarchive Chat | `POST /chats/{ChatID}` with `{ "archive": true/false }` |
+| Chat | Chat Settings Management | `PATCH /chats/{ChatID}` (pin, mute, read/unread, disappearing messages) |
 | Custom API Call | Custom API Call | Authenticated HTTP request to a Whapi gate path (see [API reference](https://whapi.cloud/docs)) |
 
 #### Custom API Call
