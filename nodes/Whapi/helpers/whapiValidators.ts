@@ -33,6 +33,9 @@ export const WHAPI_NEWSLETTER_ID_PATTERN = '^[\\d]{10,18}@newsletter$';
 /** Newsletter invite code (24 alphanumeric characters). */
 export const WHAPI_NEWSLETTER_INVITE_CODE_PATTERN = '^[A-Za-z0-9]{24}$';
 
+/** Catalog product ID path parameter. */
+export const WHAPI_PRODUCT_ID_PATTERN = '^\\d{10,18}$';
+
 const WHAPI_CHAT_ID_REGEX = new RegExp(WHAPI_CHAT_ID_PATTERN);
 const WHAPI_RECIPIENT_REGEX = new RegExp(WHAPI_RECIPIENT_PATTERN);
 const WHAPI_MESSAGE_ID_REGEX = new RegExp(WHAPI_MESSAGE_ID_PATTERN);
@@ -43,6 +46,7 @@ const WHAPI_COMMUNITY_GROUP_ID_REGEX = new RegExp(WHAPI_COMMUNITY_GROUP_ID_PATTE
 const WHAPI_LABEL_ID_REGEX = new RegExp(WHAPI_LABEL_ID_PATTERN);
 const WHAPI_NEWSLETTER_ID_REGEX = new RegExp(WHAPI_NEWSLETTER_ID_PATTERN);
 const WHAPI_NEWSLETTER_INVITE_CODE_REGEX = new RegExp(WHAPI_NEWSLETTER_INVITE_CODE_PATTERN);
+const WHAPI_PRODUCT_ID_REGEX = new RegExp(WHAPI_PRODUCT_ID_PATTERN);
 
 const BARE_PHONE_LIKE_REGEX = /^\+?[\d-]{7,31}$/;
 const HAS_AT_SUFFIX_REGEX = /@/;
@@ -244,6 +248,24 @@ export function assertWhapiCheckPhone(
 	fail(
 		node,
 		`${displayName} must be a phone number with 7–15 digits (no "+" or separators).`,
+		itemIndex,
+	);
+}
+
+export function assertWhapiProductId(
+	productId: string,
+	node: INode,
+	itemIndex?: number,
+	displayName = 'Product ID',
+): string {
+	const trimmed = productId.trim();
+	if (WHAPI_PRODUCT_ID_REGEX.test(trimmed)) {
+		return trimmed;
+	}
+
+	fail(
+		node,
+		`${displayName} must be 10–18 digits (catalog product ID from <b>Get Products</b> or create response).`,
 		itemIndex,
 	);
 }

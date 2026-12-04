@@ -71,6 +71,10 @@ export const WHAPI_DOC_URLS = {
 	sendNewsletterInvite: 'https://whapi.readme.io/reference/sendnewsletterinvite',
 	addNewsletterMessagePaidPartnership:
 		'https://whapi.readme.io/reference/addnewslettermessagepaidpartnership',
+	getProducts: 'https://whapi.readme.io/reference/getproducts',
+	getContactProducts: 'https://whapi.readme.io/reference/getcontactproducts',
+	createProduct: 'https://whapi.readme.io/reference/createproduct',
+	updateProduct: 'https://whapi.readme.io/reference/updateproduct',
 	messageResync:
 		'https://support.whapi.cloud/help-desk/receiving/http-api/restoring-missing-messages-using-resync',
 	webhooksOverview:

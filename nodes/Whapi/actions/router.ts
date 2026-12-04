@@ -11,6 +11,7 @@ import * as chat from './chat/Chat.resource';
 import * as group from './group/Group.resource';
 import * as label from './label/Label.resource';
 import * as newsletter from './newsletter/Newsletter.resource';
+import * as product from './product/Product.resource';
 
 export async function router(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
 	let returnData: INodeExecutionData[][] = [];
@@ -48,6 +49,9 @@ export async function router(this: IExecuteFunctions): Promise<INodeExecutionDat
 				break;
 			case 'newsletter':
 				returnData = await newsletter[whapiNodeData.operation].execute.call(this);
+				break;
+			case 'product':
+				returnData = await product[whapiNodeData.operation].execute.call(this);
 				break;
 			default:
 				throw new NodeOperationError(

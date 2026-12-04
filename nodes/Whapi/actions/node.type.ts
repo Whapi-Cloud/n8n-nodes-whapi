@@ -68,6 +68,7 @@ type NodeMap = {
 		| 'getMessages'
 		| 'sendInvite'
 		| 'labelPaidPartnership';
+	product: 'list' | 'listByPhone' | 'create' | 'update';
 };
 
 export type WhapiType = AllEntities<NodeMap>;

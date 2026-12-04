@@ -15,6 +15,7 @@ import * as chat from './actions/chat/Chat.resource';
 import * as group from './actions/group/Group.resource';
 import * as label from './actions/label/Label.resource';
 import * as newsletter from './actions/newsletter/Newsletter.resource';
+import * as product from './actions/product/Product.resource';
 
 export class Whapi implements INodeType {
 	description: INodeTypeDescription = {
@@ -93,6 +94,10 @@ export class Whapi implements INodeType {
 						name: 'Newsletter',
 						value: 'newsletter',
 					},
+					{
+						name: 'Product',
+						value: 'product',
+					},
 				],
 				default: 'message',
 			},
@@ -104,6 +109,7 @@ export class Whapi implements INodeType {
 			...label.description,
 			...message.description,
 			...newsletter.description,
+			...product.description,
 		],
 	};
 

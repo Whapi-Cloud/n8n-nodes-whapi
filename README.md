@@ -93,6 +93,7 @@ In the n8n node panel, each **Resource / Operation** includes links in the opera
 | Group | (various) | Groups API: list/create, invite, info/settings, participants, join requests, admins |
 | Label | (various) | WhatsApp Business labels: list/create/rename/delete, chat associations |
 | Newsletter | (various) | WhatsApp Channels: quiz/question posts, subscribe, messages, invite link, paid partnership label |
+| Product | (various) | Business catalog: list/create/update products, catalog by phone or Chat ID |
 | Custom API Call | Custom API Call | Authenticated HTTP request to a Whapi gate path (see [API reference](https://whapi.cloud/docs)) |
 
 #### Custom API Call
