@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-whapi",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Whapi node for n8n",
   "keywords": [
     "n8n-community-node-package"
