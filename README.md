@@ -92,6 +92,7 @@ In the n8n node panel, each **Resource / Operation** includes links in the opera
 | Chat | Chat Settings Management | `PATCH /chats/{ChatID}` (pin, mute, read/unread, disappearing messages) |
 | Group | (various) | Groups API: list/create, invite, info/settings, participants, join requests, admins |
 | Label | (various) | WhatsApp Business labels: list/create/rename/delete, chat associations |
+| Newsletter | (various) | WhatsApp Channels: quiz/question posts, subscribe, messages, invite link, paid partnership label |
 | Custom API Call | Custom API Call | Authenticated HTTP request to a Whapi gate path (see [API reference](https://whapi.cloud/docs)) |
 
 #### Custom API Call

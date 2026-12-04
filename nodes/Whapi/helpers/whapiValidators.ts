@@ -27,6 +27,12 @@ export const WHAPI_COMMUNITY_GROUP_ID_PATTERN = '^[\\d-]{10,31}@g\\.us$';
 /** WhatsApp Business label ID (1–2 digits). */
 export const WHAPI_LABEL_ID_PATTERN = '^\\d{1,2}$';
 
+/** WhatsApp Channel / newsletter ID. */
+export const WHAPI_NEWSLETTER_ID_PATTERN = '^[\\d]{10,18}@newsletter$';
+
+/** Newsletter invite code (24 alphanumeric characters). */
+export const WHAPI_NEWSLETTER_INVITE_CODE_PATTERN = '^[A-Za-z0-9]{24}$';
+
 const WHAPI_CHAT_ID_REGEX = new RegExp(WHAPI_CHAT_ID_PATTERN);
 const WHAPI_RECIPIENT_REGEX = new RegExp(WHAPI_RECIPIENT_PATTERN);
 const WHAPI_MESSAGE_ID_REGEX = new RegExp(WHAPI_MESSAGE_ID_PATTERN);
@@ -35,6 +41,8 @@ const WHAPI_CONTACT_LID_REGEX = new RegExp(WHAPI_CONTACT_LID_PATTERN);
 const WHAPI_CHECK_PHONE_REGEX = new RegExp(WHAPI_CHECK_PHONE_PATTERN);
 const WHAPI_COMMUNITY_GROUP_ID_REGEX = new RegExp(WHAPI_COMMUNITY_GROUP_ID_PATTERN);
 const WHAPI_LABEL_ID_REGEX = new RegExp(WHAPI_LABEL_ID_PATTERN);
+const WHAPI_NEWSLETTER_ID_REGEX = new RegExp(WHAPI_NEWSLETTER_ID_PATTERN);
+const WHAPI_NEWSLETTER_INVITE_CODE_REGEX = new RegExp(WHAPI_NEWSLETTER_INVITE_CODE_PATTERN);
 
 const BARE_PHONE_LIKE_REGEX = /^\+?[\d-]{7,31}$/;
 const HAS_AT_SUFFIX_REGEX = /@/;
@@ -236,6 +244,42 @@ export function assertWhapiCheckPhone(
 	fail(
 		node,
 		`${displayName} must be a phone number with 7–15 digits (no "+" or separators).`,
+		itemIndex,
+	);
+}
+
+export function assertWhapiNewsletterId(
+	newsletterId: string,
+	node: INode,
+	itemIndex?: number,
+	displayName = 'Newsletter ID',
+): string {
+	const trimmed = newsletterId.trim();
+	if (WHAPI_NEWSLETTER_ID_REGEX.test(trimmed)) {
+		return trimmed;
+	}
+
+	fail(
+		node,
+		`${displayName} must end with @newsletter (e.g. 123456789012345678@newsletter). Use <b>Get Newsletters</b> to list channel IDs.`,
+		itemIndex,
+	);
+}
+
+export function assertWhapiNewsletterInviteCode(
+	inviteCode: string,
+	node: INode,
+	itemIndex?: number,
+	displayName = 'Invite Code',
+): string {
+	const trimmed = inviteCode.trim();
+	if (WHAPI_NEWSLETTER_INVITE_CODE_REGEX.test(trimmed)) {
+		return trimmed;
+	}
+
+	fail(
+		node,
+		`${displayName} must be 24 alphanumeric characters (newsletter invite code from Whapi channel invite link).`,
 		itemIndex,
 	);
 }

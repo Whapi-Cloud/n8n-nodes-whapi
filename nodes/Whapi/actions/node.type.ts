@@ -59,6 +59,15 @@ type NodeMap = {
 		| 'deleteAssociation'
 		| 'rename'
 		| 'delete';
+	newsletter:
+		| 'list'
+		| 'sendQuiz'
+		| 'sendQuestion'
+		| 'subscribe'
+		| 'subscribeByInvite'
+		| 'getMessages'
+		| 'sendInvite'
+		| 'labelPaidPartnership';
 };
 
 export type WhapiType = AllEntities<NodeMap>;

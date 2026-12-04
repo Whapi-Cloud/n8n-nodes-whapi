@@ -62,6 +62,15 @@ export const WHAPI_DOC_URLS = {
 	deleteLabelAssociation: 'https://whapi.readme.io/reference/deletelabelassociation',
 	renameLabel: 'https://whapi.readme.io/reference/renamelabel',
 	deleteLabel: 'https://whapi.readme.io/reference/deletelabel',
+	getNewsletters: 'https://whapi.readme.io/reference/getnewsletters',
+	sendMessageQuiz: 'https://whapi.readme.io/reference/sendmessagequiz',
+	sendMessageQuestion: 'https://whapi.readme.io/reference/sendmessagequestion',
+	subscribeNewsletter: 'https://whapi.readme.io/reference/subscribenewsletter',
+	subscribeNewsletterInvite: 'https://whapi.readme.io/reference/subscribenewsletterinvite',
+	getMessagesNewsletter: 'https://whapi.readme.io/reference/getmessagesnewsletter',
+	sendNewsletterInvite: 'https://whapi.readme.io/reference/sendnewsletterinvite',
+	addNewsletterMessagePaidPartnership:
+		'https://whapi.readme.io/reference/addnewslettermessagepaidpartnership',
 	messageResync:
 		'https://support.whapi.cloud/help-desk/receiving/http-api/restoring-missing-messages-using-resync',
 	webhooksOverview:
