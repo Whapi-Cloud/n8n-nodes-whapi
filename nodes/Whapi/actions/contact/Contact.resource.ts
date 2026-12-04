@@ -1,6 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-import { WHAPI_DOC_URLS } from '../../helpers/documentation';
 import * as check from './check.operation';
 import * as list from './list.operation';
 import * as get from './get.operation';
@@ -23,73 +22,49 @@ export const description: INodeProperties[] = [
 			{
 				name: 'Add Contact',
 				value: 'add',
-				description:
-					'Add or update a contact in the address book. See <a href="' +
-					WHAPI_DOC_URLS.addContact +
-					'" target="_blank">add contact</a>.',
+				description: 'Add or update a contact in the address book',
 				action: 'Add a contact',
 			},
 			{
 				name: 'Check Contact',
 				value: 'check',
-				description:
-					'Check whether a phone number is registered on WhatsApp. See <a href="' +
-					WHAPI_DOC_URLS.checkContact +
-					'" target="_blank">check if a number has WhatsApp</a>.',
+				description: 'Check whether a phone number is registered on WhatsApp',
 				action: 'Check contact',
 			},
 			{
 				name: 'Delete Contact',
 				value: 'delete',
-				description:
-					'Remove a contact from the address book. See <a href="' +
-					WHAPI_DOC_URLS.deleteContact +
-					'" target="_blank">delete contact</a>.',
+				description: 'Remove a contact from the address book',
 				action: 'Delete a contact',
 			},
 			{
 				name: 'Edit Contact',
 				value: 'edit',
-				description:
-					'Edit a contact name in the address book. See <a href="' +
-					WHAPI_DOC_URLS.editContact +
-					'" target="_blank">edit contact</a>.',
+				description: 'Edit a contact name in the address book',
 				action: 'Edit a contact',
 			},
 			{
 				name: 'Get Contact',
 				value: 'get',
-				description:
-					'Get contact info by ID. See <a href="' +
-					WHAPI_DOC_URLS.getContact +
-					'" target="_blank">get contact</a>.',
+				description: 'Get contact info by ID',
 				action: 'Get a contact',
 			},
 			{
 				name: 'Get Contacts',
 				value: 'list',
-				description:
-					'List contacts in the address book. See <a href="' +
-					WHAPI_DOC_URLS.getContacts +
-					'" target="_blank">get contacts</a>.',
+				description: 'List contacts in the address book',
 				action: 'Get contacts',
 			},
 			{
 				name: 'Get LID by ID',
 				value: 'getLidById',
-				description:
-					'Get Linked ID (LID) for a contact ID. See <a href="' +
-					WHAPI_DOC_URLS.getLidById +
-					'" target="_blank">get LID by ID</a>.',
+				description: 'Get Linked ID (LID) for a contact ID',
 				action: 'Get LID by ID',
 			},
 			{
 				name: 'Get Phone Number by LID',
 				value: 'getPhoneByLid',
-				description:
-					'Resolve phone number or WhatsApp ID from a LID. See <a href="' +
-					WHAPI_DOC_URLS.getPhoneByLid +
-					'" target="_blank">get phone number by LID</a>.',
+				description: 'Resolve phone number or WhatsApp ID from a LID',
 				action: 'Get phone number by LID',
 			},
 		],

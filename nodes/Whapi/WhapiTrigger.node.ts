@@ -36,7 +36,7 @@ export class WhapiTrigger implements INodeType {
 				displayOptions: {
 					show: {
 						authentication: ['whapiChannelApi'],
-					},
+				},
 				},
 			}
 		],

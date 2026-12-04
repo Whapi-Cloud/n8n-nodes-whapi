@@ -104,7 +104,7 @@ const properties: INodeProperties[] = [
 				displayOptions: {
 					hide: {
 						'/messageType': ['text', 'audio', 'voice'],
-					},
+				},
 				},
 			},
 			{
@@ -117,7 +117,7 @@ const properties: INodeProperties[] = [
 				displayOptions: {
 					show: {
 						'/messageType': ['voice'],
-					},
+				},
 				},
 			},
 			{
@@ -130,7 +130,7 @@ const properties: INodeProperties[] = [
 				displayOptions: {
 					show: {
 						'/messageType': ['voice'],
-					},
+				},
 				},
 			},
 			{
@@ -153,7 +153,7 @@ const properties: INodeProperties[] = [
 				displayOptions: {
 					show: {
 						'/messageType': ['voice'],
-					},
+				},
 				},
 			},
 		],

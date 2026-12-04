@@ -20,8 +20,7 @@ export class WhapiChannelApi implements ICredentialType {
 			name: 'channelApi',
 			default: '',
 			required: true,
-			description:
-				'Channel token from <a href="https://panel.whapi.cloud/" target="_blank">Whapi Panel</a>. See the <a href="https://whapi.cloud/docs" target="_blank">API documentation</a> for authorization.',
+			description: 'Channel token from the Whapi Panel.',
 		},
 		{
 			displayName: 'Channel ID',

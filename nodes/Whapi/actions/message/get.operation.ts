@@ -4,7 +4,6 @@ import type {
 	INodeProperties,
 	IExecuteFunctions,
 } from 'n8n-workflow';
-import { WHAPI_DOC_URLS } from '../../helpers/documentation';
 import { assertWhapiMessageId } from '../../helpers/whapiValidators';
 import {
 	updateDisplayOptions,
@@ -20,10 +19,7 @@ const properties: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		description:
-			'Message ID. See <a href="' +
-			WHAPI_DOC_URLS.getMessage +
-			'" target="_blank">retrieve chat history</a>.',
+		description: 'Message ID',
 	},
 ];
 

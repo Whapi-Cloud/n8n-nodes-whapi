@@ -62,7 +62,7 @@ And events:
 
 Action node for your Whapi channel API (`https://gate.whapi.cloud`).
 
-In the n8n node panel, each **Resource / Operation** includes links in the operation description. The node **Documentation** button opens the [API reference](https://whapi.cloud/docs). **Whapi Trigger** links to the [incoming webhooks format](https://support.whapi.cloud/help-desk/receiving/webhooks/incoming-webhooks-format) in the **Trigger On** field and in each event option.
+The node **Documentation** button opens the [API reference](https://whapi.cloud/docs).
 
 | Resource | Operation | Description |
 |----------|-----------|-------------|

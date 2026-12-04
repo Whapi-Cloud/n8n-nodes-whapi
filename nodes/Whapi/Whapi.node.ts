@@ -41,7 +41,7 @@ export class Whapi implements INodeType {
 				displayOptions: {
 					show: {
 						authentication: ['whapiChannelApi'],
-					},
+				},
 				},
 			},
 		],
@@ -54,7 +54,7 @@ export class Whapi implements INodeType {
 					{
 						name: 'Access Token',
 						value: 'whapiChannelApi',
-					},
+				},
 				],
 				default: 'whapiChannelApi',
 			},
@@ -67,47 +67,47 @@ export class Whapi implements INodeType {
 					{
 						name: 'Account',
 						value: 'account',
-					},
+				},
 					{
 						name: 'Chat',
 						value: 'chat',
-					},
+				},
 					{
 						name: 'Community',
 						value: 'community',
-					},
+				},
 					{
 						name: 'Contact',
 						value: 'contact',
-					},
+				},
 					{
 						name: 'Custom API Call',
 						value: 'customApi',
-					},
+				},
 					{
 						name: 'Group',
 						value: 'group',
-					},
+				},
 					{
 						name: 'Label',
 						value: 'label',
-					},
+				},
 					{
 						name: 'Message',
 						value: 'message',
-					},
+				},
 					{
 						name: 'Newsletter',
 						value: 'newsletter',
-					},
+				},
 					{
 						name: 'Product',
 						value: 'product',
-					},
+				},
 					{
 						name: 'Status',
 						value: 'status',
-					},
+				},
 				],
 				default: 'message',
 			},
