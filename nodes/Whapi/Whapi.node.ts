@@ -12,6 +12,7 @@ import * as contact from './actions/contact/Contact.resource';
 import * as customApi from './actions/custom/Custom.resource';
 import * as community from './actions/community/Community.resource';
 import * as chat from './actions/chat/Chat.resource';
+import * as group from './actions/group/Group.resource';
 
 export class Whapi implements INodeType {
 	description: INodeTypeDescription = {
@@ -75,6 +76,10 @@ export class Whapi implements INodeType {
 						value: 'customApi',
 					},
 					{
+						name: 'Group',
+						value: 'group',
+					},
+					{
 						name: 'Message',
 						value: 'message',
 					},
@@ -85,6 +90,7 @@ export class Whapi implements INodeType {
 			...community.description,
 			...contact.description,
 			...customApi.description,
+			...group.description,
 			...message.description,
 		],
 	};

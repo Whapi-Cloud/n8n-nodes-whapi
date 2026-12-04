@@ -8,6 +8,7 @@ import * as contact from './contact/Contact.resource';
 import * as customApi from './custom/Custom.resource';
 import * as community from './community/Community.resource';
 import * as chat from './chat/Chat.resource';
+import * as group from './group/Group.resource';
 
 export async function router(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
 	let returnData: INodeExecutionData[][] = [];
@@ -36,6 +37,9 @@ export async function router(this: IExecuteFunctions): Promise<INodeExecutionDat
 				break;
 			case 'chat':
 				returnData = await chat[whapiNodeData.operation].execute.call(this);
+				break;
+			case 'group':
+				returnData = await group[whapiNodeData.operation].execute.call(this);
 				break;
 			default:
 				throw new NodeOperationError(
