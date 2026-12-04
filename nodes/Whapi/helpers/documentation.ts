@@ -55,6 +55,13 @@ export const WHAPI_DOC_URLS = {
 	rejectGroupApplicationsList: 'https://whapi.readme.io/reference/rejectgroupapplicationslist',
 	promoteToGroupAdmin: 'https://whapi.readme.io/reference/promotetogroupadmin',
 	demoteGroupAdmin: 'https://whapi.readme.io/reference/demotegroupadmin',
+	getLabels: 'https://whapi.readme.io/reference/getlabels',
+	createLabel: 'https://whapi.readme.io/reference/createlabel',
+	getLabelAssociations: 'https://whapi.readme.io/reference/getlabelassociations',
+	addLabelAssociation: 'https://whapi.readme.io/reference/addlabelassociation',
+	deleteLabelAssociation: 'https://whapi.readme.io/reference/deletelabelassociation',
+	renameLabel: 'https://whapi.readme.io/reference/renamelabel',
+	deleteLabel: 'https://whapi.readme.io/reference/deletelabel',
 	messageResync:
 		'https://support.whapi.cloud/help-desk/receiving/http-api/restoring-missing-messages-using-resync',
 	webhooksOverview:

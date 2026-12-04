@@ -51,6 +51,14 @@ type NodeMap = {
 		| 'rejectJoinRequest'
 		| 'promoteAdmin'
 		| 'demoteAdmin';
+	label:
+		| 'list'
+		| 'create'
+		| 'getAssociations'
+		| 'addAssociation'
+		| 'deleteAssociation'
+		| 'rename'
+		| 'delete';
 };
 
 export type WhapiType = AllEntities<NodeMap>;

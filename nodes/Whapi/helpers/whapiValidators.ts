@@ -24,6 +24,9 @@ export const WHAPI_CHECK_PHONE_PATTERN = '^\\d{7,15}$';
 /** Community or group Chat ID (`…@g.us`) for community endpoints. */
 export const WHAPI_COMMUNITY_GROUP_ID_PATTERN = '^[\\d-]{10,31}@g\\.us$';
 
+/** WhatsApp Business label ID (1–2 digits). */
+export const WHAPI_LABEL_ID_PATTERN = '^\\d{1,2}$';
+
 const WHAPI_CHAT_ID_REGEX = new RegExp(WHAPI_CHAT_ID_PATTERN);
 const WHAPI_RECIPIENT_REGEX = new RegExp(WHAPI_RECIPIENT_PATTERN);
 const WHAPI_MESSAGE_ID_REGEX = new RegExp(WHAPI_MESSAGE_ID_PATTERN);
@@ -31,6 +34,7 @@ const WHAPI_CONTACT_ID_REGEX = new RegExp(WHAPI_CONTACT_ID_PATTERN);
 const WHAPI_CONTACT_LID_REGEX = new RegExp(WHAPI_CONTACT_LID_PATTERN);
 const WHAPI_CHECK_PHONE_REGEX = new RegExp(WHAPI_CHECK_PHONE_PATTERN);
 const WHAPI_COMMUNITY_GROUP_ID_REGEX = new RegExp(WHAPI_COMMUNITY_GROUP_ID_PATTERN);
+const WHAPI_LABEL_ID_REGEX = new RegExp(WHAPI_LABEL_ID_PATTERN);
 
 const BARE_PHONE_LIKE_REGEX = /^\+?[\d-]{7,31}$/;
 const HAS_AT_SUFFIX_REGEX = /@/;
@@ -232,6 +236,24 @@ export function assertWhapiCheckPhone(
 	fail(
 		node,
 		`${displayName} must be a phone number with 7–15 digits (no "+" or separators).`,
+		itemIndex,
+	);
+}
+
+export function assertWhapiLabelId(
+	labelId: string,
+	node: INode,
+	itemIndex?: number,
+	displayName = 'Label ID',
+): string {
+	const trimmed = labelId.trim();
+	if (WHAPI_LABEL_ID_REGEX.test(trimmed)) {
+		return trimmed;
+	}
+
+	fail(
+		node,
+		`${displayName} must be 1–2 digits (e.g. 1 or 12). Use <b>Get Labels</b> to list label IDs from your WhatsApp Business account.`,
 		itemIndex,
 	);
 }
