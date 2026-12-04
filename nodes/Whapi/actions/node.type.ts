@@ -70,6 +70,7 @@ type NodeMap = {
 		| 'labelPaidPartnership';
 	product: 'list' | 'listByPhone' | 'create' | 'update';
 	status: 'list' | 'create' | 'getStatistic';
+	account: 'getQr' | 'getAuthCode' | 'logout' | 'getDeviceProfile' | 'getProfileByPhone';
 };
 
 export type WhapiType = AllEntities<NodeMap>;

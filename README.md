@@ -95,6 +95,7 @@ In the n8n node panel, each **Resource / Operation** includes links in the opera
 | Newsletter | (various) | WhatsApp Channels: quiz/question posts, subscribe, messages, invite link, paid partnership label |
 | Product | (various) | Business catalog: list/create/update products, catalog by phone or Chat ID |
 | Status | (various) | WhatsApp Stories: list, publish text/media, view statistics (`GET /statuses/{MessageID}`) |
+| Account | (various) | QR login (image / base64 / raw), auth code, logout, device and contact profile |
 | Custom API Call | Custom API Call | Authenticated HTTP request to a Whapi gate path (see [API reference](https://whapi.cloud/docs)) |
 
 #### Custom API Call

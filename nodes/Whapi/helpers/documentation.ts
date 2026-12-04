@@ -78,6 +78,13 @@ export const WHAPI_DOC_URLS = {
 	getStories: 'https://whapi.readme.io/reference/getstories',
 	createStory: 'https://whapi.readme.io/reference/createstory',
 	getMessageViewStatuses: 'https://whapi.readme.io/reference/getmessageviewstatuses',
+	loginUser: 'https://whapi.readme.io/reference/loginuser',
+	loginUserImage: 'https://whapi.readme.io/reference/loginuserimage',
+	loginUserRowData: 'https://whapi.readme.io/reference/loginuserrowdata',
+	loginUserViaAuthCode: 'https://whapi.readme.io/reference/loginuserviaauthcode',
+	logoutUser: 'https://whapi.readme.io/reference/logoutuser',
+	getUserProfile: 'https://whapi.readme.io/reference/getuserprofile',
+	getContactProfile: 'https://whapi.readme.io/reference/getcontactprofile',
 	messageResync:
 		'https://support.whapi.cloud/help-desk/receiving/http-api/restoring-missing-messages-using-resync',
 	webhooksOverview:
