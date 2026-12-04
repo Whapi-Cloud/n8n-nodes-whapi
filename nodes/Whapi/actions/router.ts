@@ -12,6 +12,7 @@ import * as group from './group/Group.resource';
 import * as label from './label/Label.resource';
 import * as newsletter from './newsletter/Newsletter.resource';
 import * as product from './product/Product.resource';
+import * as status from './status/Status.resource';
 
 export async function router(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
 	let returnData: INodeExecutionData[][] = [];
@@ -52,6 +53,9 @@ export async function router(this: IExecuteFunctions): Promise<INodeExecutionDat
 				break;
 			case 'product':
 				returnData = await product[whapiNodeData.operation].execute.call(this);
+				break;
+			case 'status':
+				returnData = await status[whapiNodeData.operation].execute.call(this);
 				break;
 			default:
 				throw new NodeOperationError(

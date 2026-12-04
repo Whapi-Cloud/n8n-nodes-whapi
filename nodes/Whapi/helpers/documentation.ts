@@ -75,6 +75,9 @@ export const WHAPI_DOC_URLS = {
 	getContactProducts: 'https://whapi.readme.io/reference/getcontactproducts',
 	createProduct: 'https://whapi.readme.io/reference/createproduct',
 	updateProduct: 'https://whapi.readme.io/reference/updateproduct',
+	getStories: 'https://whapi.readme.io/reference/getstories',
+	createStory: 'https://whapi.readme.io/reference/createstory',
+	getMessageViewStatuses: 'https://whapi.readme.io/reference/getmessageviewstatuses',
 	messageResync:
 		'https://support.whapi.cloud/help-desk/receiving/http-api/restoring-missing-messages-using-resync',
 	webhooksOverview:

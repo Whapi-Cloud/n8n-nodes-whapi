@@ -16,6 +16,7 @@ import * as group from './actions/group/Group.resource';
 import * as label from './actions/label/Label.resource';
 import * as newsletter from './actions/newsletter/Newsletter.resource';
 import * as product from './actions/product/Product.resource';
+import * as status from './actions/status/Status.resource';
 
 export class Whapi implements INodeType {
 	description: INodeTypeDescription = {
@@ -98,6 +99,10 @@ export class Whapi implements INodeType {
 						name: 'Product',
 						value: 'product',
 					},
+					{
+						name: 'Status',
+						value: 'status',
+					},
 				],
 				default: 'message',
 			},
@@ -110,6 +115,7 @@ export class Whapi implements INodeType {
 			...message.description,
 			...newsletter.description,
 			...product.description,
+			...status.description,
 		],
 	};
 
